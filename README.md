@@ -1,4 +1,4 @@
-# 🖥️ H4CK3R N3WS - Digital Underground Blog
+# 🖥️ H4CK3R N3WS
 
 <div align="center">
 
@@ -9,52 +9,73 @@
 
 **W3LC0M3 T0 TH3 D1G1T4L UND3RGR0UND**
 
-*A Matrix-themed hacker-style blog platform powered by serverless architecture*
+*Matrix-themed serverless blog platform | Effect-TS + React + AWS*
 
-[Live Demo](https://d1x66x6fb1r9uj.cloudfront.net) • [Documentation](./HACKER_NEWS.md)
+**[Live Demo](https://d1x66x6fb1r9uj.cloudfront.net)** • **[Full Docs](./HACKER_NEWS.md)** • **[Dev Diary](./DEVELOPER_DIARY.md)**
 
 </div>
 
 ---
 
-## 🎯 About
+## What Is This?
 
-H4CK3R N3WS is a fully functional blog platform with a unique Matrix-inspired aesthetic. Built with modern serverless technologies, it demonstrates the power of Effect-TS, SST v3, and AWS services.
+A production-ready blog platform with Matrix rain animations, terminal aesthetics, and full CRUD operations. Built from a battle-tested template in **5 minutes** with **zero deployment errors**.
 
-### ✨ Features
+**Features:** Matrix rain • Terminal UI • Blog posts • Tags • Author attribution • DynamoDB persistence • CloudFront CDN • Auto-deploy CI/CD
 
-- 🌧️ Matrix Rain Animation
-- 💚 Terminal Aesthetic (Matrix green on black)
-- 📝 Full Blog Management (Create, Edit, Delete, Publish)
-- 🏷️ Tagging System
-- 👤 Author Attribution
-- ⚡ Serverless Architecture
-- 🔒 Type-Safe End-to-End
-
-## 🚀 Quick Start
+## Quick Start
 
 ```bash
-# Clone and install
+# Clone and deploy
 git clone https://github.com/lestrix/hacker-news-blog.git
 cd hacker-news-blog
 pnpm install
-
-# Deploy to AWS
-cd infra
-pnpm sst deploy --stage production
+cd infra && pnpm sst deploy --stage production
 ```
 
-See [HACKER_NEWS.md](./HACKER_NEWS.md) for full documentation.
+**Local development:**
+```bash
+# Terminal 1: Backend
+cd infra && pnpm sst dev
 
-## 📦 Tech Stack
+# Terminal 2: Frontend
+cd apps/frontend && pnpm dev
+```
 
-- **Effect-TS** - Functional TypeScript
-- **AWS Lambda** - Serverless compute
-- **DynamoDB** - NoSQL database
-- **React 18** - UI library
-- **SST v3** - Infrastructure as Code
+## Tech Stack
 
-## 📝 License
+**Backend:** Effect-TS • AWS Lambda • DynamoDB • SST v3
+**Frontend:** React 18 • Vite • Canvas API
+**DevOps:** GitHub Actions • CloudFront • TypeScript
+
+## Documentation
+
+| Doc | Purpose |
+|-----|---------|
+| [HACKER_NEWS.md](./HACKER_NEWS.md) | Complete technical docs, API, customization |
+| [DEVELOPER_DIARY.md](./DEVELOPER_DIARY.md) | Build journey, decisions, lessons learned |
+| [GITHUB_SETUP.md](./GITHUB_SETUP.md) | Repository setup and CI/CD configuration |
+| [CONTRIBUTING.md](./CONTRIBUTING.md) | How to contribute |
+
+## Architecture
+
+```
+CloudFront CDN
+    ↓
+┌─────────────────┬──────────────────┐
+│   S3 (React)    │  Lambda (API)    │
+└─────────────────┴──────────────────┘
+                      ↓
+                  DynamoDB
+```
+
+## Why This Exists
+
+This demonstrates the template pattern: invest time once (28 deployments), reuse forever. Every infrastructure lesson learned in [effect-serverless-todo](../effect-serverless-todo) is baked in.
+
+**Result:** Template → production in 5 minutes.
+
+## License
 
 MIT - Fork it, hack it, make it yours!
 
@@ -62,6 +83,8 @@ MIT - Fork it, hack it, make it yours!
 
 <div align="center">
 
-**TH3 M4TR1X H4S Y0U...**
+**TH3 M4TR1X H4S Y0U...** 💚
+
+*Built with Effect-TS and 1337 code*
 
 </div>

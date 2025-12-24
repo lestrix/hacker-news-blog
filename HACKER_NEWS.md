@@ -1,234 +1,147 @@
-# H4CK3R N3WS - Digital Underground Blog
+# H4CK3R N3WS - Technical Documentation
 
-## 🎯 What Is This?
+## Overview
 
-A Matrix-themed hacker-style news blog built with Effect-TS, SST v3, React, and DynamoDB.
-Created from the `effect-serverless-template` in under 5 minutes!
+Matrix-themed serverless blog platform built with Effect-TS, SST v3, React, and DynamoDB. Created from a battle-tested template in under 5 minutes with zero deployment errors.
 
-## 🎨 Design Features
+**Live:** https://d1x66x6fb1r9uj.cloudfront.net
+
+## Design System
 
 ### Matrix Aesthetic
-- **Pure Black Background** (#000000)
-- **Matrix Green** (#00ff00) for all text and UI elements
-- **Falling Code Animation** - Japanese characters and binary rain in background
-- **CRT Screen Effect** - Retro monitor scan lines
-- **Text Glow** - Animated green glow on all text
-- **Terminal Style** - Monospace fonts, uppercase text
-- **Glitch Effects** - Hover animations on interactive elements
-- **Blinking Cursors** - Terminal-style input indicators
+- **Colors:** Pure black (#000000) + Matrix green (#00ff00)
+- **Animation:** Falling Japanese katakana + binary rain (Canvas API)
+- **Effects:** CRT scan lines, text glow, glitch hovers, blinking cursors
+- **Typography:** Share Tech Mono (monospace), ALL CAPS, leet speak
+- **Style:** Terminal/hacker aesthetic with ASCII art header
 
-### Typography
-- **Font:** Share Tech Mono (Google Fonts)
-- **ASCII Art Header:** HACKERNEWS in large letters
-- **Leet Speak:** "N3WS FR0M TH3 D1G1T4L UND3RGR0UND"
-- **ALL CAPS** for that authentic hacker vibe
+## Post Schema
 
-## 📝 Features
-
-### Blog Post Management
-- ✅ Create new blog posts
-- ✅ Edit existing posts
-- ✅ Delete posts (with confirmation)
-- ✅ Publish/Draft status toggle
-- ✅ Tags support (up to 10 per post)
-- ✅ Author attribution
-- ✅ Timestamps (created/updated)
-- ✅ Full CRUD operations
-
-### Post Schema
 ```typescript
-{
+interface Post {
   id: string;           // Auto-generated
   title: string;        // 1-200 characters
   content: string;      // Main content
-  author: string;       // Author name (1-100 chars)
-  tags: string[];       // Array of tags (max 10)
-  published: boolean;   // Publish status
+  author: string;       // 1-100 characters
+  tags: string[];       // Max 10 tags
+  published: boolean;   // Draft/published status
   createdAt: string;    // ISO timestamp
-  updatedAt?: string;   // Optional update timestamp
+  updatedAt?: string;   // Auto-updated on PATCH
 }
 ```
 
-## 🚀 Quick Start
+**CRUD Operations:** Create • Read • Update • Delete • List all
 
-### Development
+## Quick Start
+
+**Development:**
 ```bash
-# Terminal 1: Backend
-cd /Users/kong/git/hacker-news-blog/infra
-pnpm sst dev
-
-# Terminal 2: Frontend
-cd /Users/kong/git/hacker-news-blog/apps/frontend
-pnpm dev
+cd infra && pnpm sst dev          # Terminal 1: Backend
+cd apps/frontend && pnpm dev      # Terminal 2: Frontend
 ```
 
-### Production Deployment
+**Production:**
 ```bash
-cd /Users/kong/git/hacker-news-blog/infra
-pnpm sst deploy --stage production
+cd infra && pnpm sst deploy --stage production
 ```
 
-## 🏗️ Architecture
+## Architecture
 
 ```
-┌─────────────────────────────────────────┐
-│       HACKER NEWS BLOG STACK             │
-├─────────────────────────────────────────┤
-│                                          │
-│  CloudFront (CDN)                        │
-│       │                                  │
-│       ├──▶ S3 Static Site               │
-│       │    └─ React Matrix UI           │
-│       │                                  │
-│       └──▶ Lambda Function URL          │
-│            └─ DynamoDB PostsTable       │
-│                                          │
-└─────────────────────────────────────────┘
+CloudFront CDN
+    ↓
+┌─────────────────┬──────────────────┐
+│   S3 Bucket     │  Lambda Function │
+│   (React SPA)   │  (Node.js 20)   │
+└─────────────────┴──────────────────┘
+                      ↓
+                  DynamoDB
+                  PostsTable
 ```
 
-## 🎮 API Endpoints
+## API Endpoints
 
 | Method | Path | Description |
 |--------|------|-------------|
-| GET | `/health` | Health check with post count |
-| GET | `/posts` | List all blog posts |
-| POST | `/posts` | Create new post |
+| GET | `/health` | Health check + post count |
+| GET | `/posts` | List all posts |
+| POST | `/posts` | Create post |
 | GET | `/posts/:id` | Get single post |
 | PATCH | `/posts/:id` | Update post |
 | DELETE | `/posts/:id` | Delete post |
 
-## 💻 Tech Stack
+## Tech Stack
 
-**Backend:**
-- Effect-TS 3.x - Functional TypeScript
-- AWS Lambda (Node.js 20)
-- DynamoDB - NoSQL database
-- SST v3 - Infrastructure as Code
+- **Effect-TS 3.x** - Functional TypeScript + runtime validation
+- **AWS Lambda** - Node.js 20 serverless compute
+- **DynamoDB** - NoSQL database with on-demand billing
+- **React 18 + Vite 6** - Frontend with Canvas API animations
+- **SST v3** - Infrastructure as Code
+- **CloudFront + S3** - Global CDN and static hosting
+- **TypeScript 5.6** - End-to-end type safety
+- **pnpm Workspaces** - Monorepo management
 
-**Frontend:**
-- React 18 - UI library
-- Vite 6 - Build tool
-- Matrix-themed CSS with animations
+## Customization
 
-**Shared:**
-- Effect Schema - Runtime validation
-- pnpm Workspaces - Monorepo
-
-## 🎨 Customization
-
-### Change Colors
-Edit `apps/frontend/src/index.css`:
+**Colors** ([index.css](apps/frontend/src/index.css)):
 ```css
 :root {
-  --matrix-green: #00ff00;      /* Primary color */
-  --matrix-dark-green: #003300; /* Secondary */
-  --background: #000000;         /* Background */
+  --matrix-green: #00ff00;
+  --matrix-dark-green: #003300;
+  --background: #000000;
 }
 ```
 
-### Modify Matrix Rain
-Edit `apps/frontend/src/App.tsx`:
+**Matrix Rain** ([App.tsx](apps/frontend/src/App.tsx)):
 ```typescript
 const CHARS = "ﾊﾐﾋｰｳｼﾅﾓﾆｻﾜﾂｵﾘｱﾎﾃﾏｹﾒｴｶｷﾑﾕﾗｾﾈｽﾀﾇﾍ01";
-// Change characters or add more
 ```
 
-### Add New Post Fields
-1. Update schema: `packages/shared/src/schemas/Post.ts`
-2. Update backend: `apps/backend/src/index.ts`
-3. Update frontend: `apps/frontend/src/App.tsx`
+**Add Post Fields:**
+1. Update [Post.ts](packages/shared/src/schemas/Post.ts)
+2. Update [index.ts](apps/backend/src/index.ts)
+3. Update [App.tsx](apps/frontend/src/App.tsx)
 
-## 🔧 Maintenance
+## Maintenance
 
-### View Logs
 ```bash
-cd infra
-pnpm sst console
-```
+# View logs
+cd infra && pnpm sst console
 
-### Update Dependencies
-```bash
+# Update dependencies
 pnpm update -r
+
+# Clean build
+pnpm clean && pnpm install && pnpm build
 ```
 
-### Clean Build
-```bash
-pnpm clean
-pnpm install
-pnpm build
-```
+## Troubleshooting
 
-## 🎯 Future Enhancements
+| Issue | Solution |
+|-------|----------|
+| Matrix effect not showing | Hard refresh (Cmd+Shift+R), check console |
+| Posts not persisting | Verify DynamoDB table exists, check Lambda permissions |
+| Deployment fails | Check AWS credentials, review CloudWatch logs |
 
-### Possible Additions:
-- [ ] User authentication
+## Future Enhancements
+
+- [ ] User authentication (Cognito)
+- [ ] Markdown editor with preview
+- [ ] Image uploads to S3
 - [ ] Comment system
-- [ ] Post categories
-- [ ] Search functionality
-- [ ] Markdown support for content
-- [ ] Image uploads
-- [ ] Social sharing
+- [ ] Search/filter by tags
 - [ ] RSS feed
-- [ ] Dark/Matrix toggle (if you want to betray the Matrix 😉)
+- [ ] Social sharing
 
-## 🐛 Troubleshooting
+## Related Documentation
 
-### Frontend Not Showing Matrix Effect
-- Hard refresh browser (Ctrl+Shift+R or Cmd+Shift+R)
-- Check browser console for errors
-- Verify CSS animations are supported
+- [DEVELOPER_DIARY.md](./DEVELOPER_DIARY.md) - Build journey and technical decisions
+- [effect-serverless-todo](../effect-serverless-todo) - Original template (28 deployments)
 
-### Posts Not Persisting
-- Check DynamoDB table exists
-- Verify Lambda has correct permissions
-- Check CloudWatch logs
-
-### Deployment Issues
-- Ensure AWS credentials are configured
-- Check SST version compatibility
-- Review deployment logs
-
-## 📖 Documentation
-
-See the original template docs for more details:
-- [TEMPLATE_GUIDE.md](../effect-serverless-template/TEMPLATE_GUIDE.md)
-- [DEVELOPER_DIARY.md](../effect-serverless-todo/DEVELOPER_DIARY.md)
-
-## 🎬 ASCII Art Examples
-
-```
- _   _    _    ____ _  _______ ____
-| | | |  / \  / ___| |/ / ____|  _ \
-| |_| | / _ \| |   | ' /|  _| | |_) |
-|  _  |/ ___ \ |___| . \| |___|  _ <
-|_| |_/_/   \_\____|_|\_\_____|_| \_\
-
- _   _ _____ __        ______
-| \ | | ____\ \      / / ___|
-|  \| |  _|  \ \ /\ / /\___ \
-| |\  | |___  \ V  V /  ___) |
-|_| \_|_____|  \_/\_/  |____/
-```
-
-## 🔐 Security Notes
-
-- This is a demo application
-- Add authentication before production use
-- Validate all inputs
-- Use environment variables for secrets
-- Enable AWS WAF for production
-- Set up DynamoDB backups
-
-## 📜 License
+## License
 
 MIT - Fork it, hack it, make it yours!
 
 ---
 
-**W3LC0M3 T0 TH3 D1G1T4L UND3RGR0UND**
-
-*"The Matrix has you..."*
-
----
-
-Built with ❤️ and 1337 code
+**W3LC0M3 T0 TH3 D1G1T4L UND3RGR0UND** 💚
